@@ -1,0 +1,78 @@
+.rf-review {
+	box-sizing: border-box;
+	width: min(100% - 32px, 640px);
+	margin: 40px auto;
+	padding: 32px;
+	border: 1px solid #dedbd7;
+	border-radius: 8px;
+	background: #fff;
+	color: #222;
+	font: 16px/1.5 Arial, Helvetica, sans-serif;
+}
+.rf-review *,
+.rf-review *::before,
+.rf-review *::after {
+	box-sizing: inherit;
+}
+.rf-review h1 {
+	margin: 0 0 16px;
+	font-size: 28px;
+	line-height: 1.25;
+}
+.rf-review__form {
+	display: grid;
+	gap: 12px;
+}
+.rf-review__form label {
+	font-weight: 700;
+}
+.rf-review__form select,
+.rf-review__form textarea {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #aaa;
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+.rf-review__form button {
+	justify-self: start;
+	padding: 12px 20px;
+	border: 0;
+	border-radius: 4px;
+	background: #8c383c;
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.rf-review__form button:hover,
+.rf-review__form button:focus {
+	background: #702b2f;
+}
+.rf-notice {
+	padding: 16px;
+	border-left: 4px solid;
+	border-radius: 4px;
+}
+.rf-notice p {
+	margin: 0;
+}
+.rf-notice--success {
+	border-color: #287a45;
+	background: #edf8f0;
+}
+.rf-notice--error {
+	border-color: #b32d2e;
+	background: #fff0f0;
+}
+@media (max-width: 480px) {
+	.rf-review {
+		margin: 16px auto;
+		padding: 20px;
+	}
+	.rf-review h1 {
+		font-size: 24px;
+	}
+}
