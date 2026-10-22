@@ -43,7 +43,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<ul>
 								<?php foreach ( $product_urls as $product ) : ?>
 									<li>
-										<a href="<?php echo esc_url( $product['url'] ); ?>"><?php echo esc_html( $product['name'] ); ?></a>
+										<a href="<?php echo esc_url( $product['url'] ); ?>">
+											<img src="<?php echo esc_url( $product['image'] ); ?>" alt="<?php echo esc_attr( $product['name'] ); ?>" width="100" style="display:block;width:100px;height:auto;border:0">
+											<?php echo esc_html( $product['name'] ); ?>
+										</a>
 									</li>
 								<?php endforeach; ?>
 							</ul>
