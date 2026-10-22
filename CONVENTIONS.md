@@ -53,8 +53,8 @@ Przy każdym produkcie z zamówienia znajduje się link do formularza. Formularz
 Zakładając, że główny plik wtyczki już istnieje:
 
 ```text
-plugin/
-├── plugin.php
+rewiev-flow-woocommerce/
+├── rewiev-flow-woocommerce.php
 ├── includes/
 │   ├── class-review-flow.php
 │   ├── class-review-email.php
@@ -79,7 +79,7 @@ plugin/
 
 ### Odpowiedzialność plików
 
-- `plugin.php` — ładowanie klas i uruchomienie modułu.
+- `rewiev-flow-woocommerce.php` — ładowanie klas i uruchomienie modułu.
 - `class-review-flow.php` — rejestracja hooków WooCommerce i koordynacja modułu.
 - `class-review-email.php` — przygotowanie i wysyłka wiadomości e-mail.
 - `class-review-routes.php` — rejestracja i obsługa adresów stron ocen.
