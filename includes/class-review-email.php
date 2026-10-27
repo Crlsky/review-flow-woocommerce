@@ -40,9 +40,12 @@ final class Review_Email {
 		$product_urls = array();
 
 		foreach ( $order->get_items( 'line_item' ) as $item_id => $item ) {
+			$product       = $item->get_product();
+			$image_id      = $product ? $product->get_image_id() : 0;
 			$product_urls[] = array(
-				'name' => $item->get_name(),
-				'url'  => add_query_arg(
+				'name'  => $item->get_name(),
+				'image' => $image_id ? wp_get_attachment_image_url( $image_id, 'woocommerce_thumbnail' ) : wc_placeholder_img_src(),
+				'url'   => add_query_arg(
 					array(
 						'rf_view'  => 'product',
 						'order_id' => $order->get_id(),
