@@ -57,6 +57,24 @@ class Test_Review_Submission extends WP_UnitTestCase {
 		$this->assertTrue( $result['success'] );
 	}
 
+	public function test_storage_saves_order_rating_and_adds_internal_order_note() {
+		$order = $this->getMockBuilder( 'WC_Order' )
+			->disableOriginalConstructor()
+			->onlyMethods( array( 'update_meta_data', 'save', 'add_order_note' ) )
+			->getMock();
+
+		$order->expects( $this->once() )
+			->method( 'update_meta_data' )
+			->with( Review_Storage::ORDER_RATING_META, 5 );
+		$order->expects( $this->once() )->method( 'save' );
+		$order->expects( $this->once() )
+			->method( 'add_order_note' )
+			->with( 'Ocena zamówienia: 5/5.' );
+
+		$storage = new Review_Storage();
+		$storage->save_order_rating( $order, 5 );
+	}
+
 	private function create_order() {
 		return $this->getMockBuilder( 'WC_Order' )
 			->disableOriginalConstructor()
