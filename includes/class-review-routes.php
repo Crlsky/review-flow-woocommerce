@@ -175,8 +175,10 @@ final class Review_Routes {
 			$this->render_result( __( 'Nie udało się wczytać formularza.', 'rewiev-flow-woocommerce' ), false );
 		}
 
+		get_header();
 		extract( $data, EXTR_SKIP );
 		include $path;
+		get_footer();
 		exit;
 	}
 
