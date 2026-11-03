@@ -70,6 +70,22 @@ final class Review_Submission {
 				return $this->failure( __( 'Nie znaleziono pozycji zamówienia.', 'rewiev-flow-woocommerce' ) );
 			}
 
+			$comment_id = wp_insert_comment(
+				array(
+					'comment_post_ID'      => $item->get_product_id(),
+					'comment_author'       => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+					'comment_author_email' => $order->get_billing_email(),
+					'comment_content'      => $review,
+					'comment_type'         => 'review',
+					'comment_approved'    => 0,
+				)
+			);
+
+			if ( ! $comment_id ) {
+				return $this->failure( __( 'Nie udało się zapisać opinii.', 'rewiev-flow-woocommerce' ) );
+			}
+
+			add_comment_meta( $comment_id, 'rating', $rating, true );
 			$this->storage->save_product_review( $item, $rating, $review );
 		}
 
