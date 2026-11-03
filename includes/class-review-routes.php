@@ -175,7 +175,18 @@ final class Review_Routes {
 			$this->render_result( __( 'Nie udało się wczytać formularza.', 'rewiev-flow-woocommerce' ), false );
 		}
 
-		get_header();
+		?>
+		<!doctype html>
+		<html <?php language_attributes(); ?>>
+		<head>
+			<meta charset="<?php bloginfo( 'charset' ); ?>">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<?php wp_head(); ?>
+		</head>
+		<body <?php body_class(); ?>>
+			<?php wp_body_open(); ?>
+			<?php echo do_shortcode( '[elementor-template id="1184"]' ); ?>
+		<?php
 		extract( $data, EXTR_SKIP );
 		include $path;
 		get_footer();
