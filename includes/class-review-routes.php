@@ -185,14 +185,19 @@ final class Review_Routes {
 		</head>
 		<body <?php body_class(); ?>>
 			<?php wp_body_open(); ?>
-			<img
-				src="<?php echo esc_url( home_url( '/wp-content/uploads/2024/05/Cremini.png' ) ); ?>"
-				alt="<?php echo esc_attr__( 'Cremini', 'rewiev-flow-woocommerce' ); ?>"
-				style="display: block; max-width: 100%; height: auto;"
-			>
+			<div style="display: flex; justify-content: center">
+				<img
+					src="<?php echo esc_url( home_url( '/wp-content/uploads/2024/05/Cremini.png' ) ); ?>"
+					alt="<?php echo esc_attr__( 'Cremini', 'rewiev-flow-woocommerce' ); ?>"
+					style="display: block; max-width: 20%; height: auto;"
+				>
+			</div>
 		<?php
 		extract( $data, EXTR_SKIP );
 		include $path;
+		?>
+		<div style="margin-bottom: 20%"></div>
+		<?php
 		get_footer();
 		exit;
 	}
