@@ -185,7 +185,11 @@ final class Review_Routes {
 		</head>
 		<body <?php body_class(); ?>>
 			<?php wp_body_open(); ?>
-			<?php echo do_shortcode( '[elementor-template id="1184"]' ); ?>
+			<img
+				src="<?php echo esc_url( home_url( '/wp-content/uploads/2024/05/Cremini.png' ) ); ?>"
+				alt="<?php echo esc_attr__( 'Cremini', 'rewiev-flow-woocommerce' ); ?>"
+				style="display: block; max-width: 100%; height: auto;"
+			>
 		<?php
 		extract( $data, EXTR_SKIP );
 		include $path;
