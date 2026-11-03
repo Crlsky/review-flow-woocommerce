@@ -18,6 +18,48 @@ final class Review_Email {
 	}
 
 	/**
+	 * Planuje wysłanie prośby o opinię za 14 dni.
+	 *
+	 * @param WC_Order $order Zamówienie WooCommerce.
+	 * @return bool
+	 */
+	public static function schedule_order( $order ) {
+		if (
+			! $order instanceof WC_Order ||
+			$order->get_meta( Review_Storage::EMAIL_SENT_META ) ||
+			! function_exists( 'as_schedule_single_action' )
+		) {
+			return false;
+		}
+
+		as_schedule_single_action(
+			time() + 14 * DAY_IN_SECONDS,
+			'review_flow_send_review_request',
+			array( $order->get_id() ),
+			'review-flow',
+			true
+		);
+
+		return true;
+	}
+
+	/**
+	 * Wysyła zaplanowaną prośbę o opinię.
+	 *
+	 * @param int $order_id ID zamówienia.
+	 * @return bool
+	 */
+	public static function send_scheduled_order( $order_id ) {
+		$order = wc_get_order( $order_id );
+
+		if ( ! $order ) {
+			return false;
+		}
+
+		return self::send_order( $order );
+	}
+
+	/**
 	 * Wysyła wiadomość z prośbą o ocenę, najwyżej raz na zamówienie.
 	 *
 	 * @param WC_Order $order Zamówienie WooCommerce.
@@ -70,7 +112,6 @@ final class Review_Email {
 		$sent = wc_mail(
 			$order->get_billing_email(),
 			sprintf(
-				/* translators: %s: order number */
 				__( 'Jak oceniasz zamówienie nr %s?', 'rewiev-flow-woocommerce' ),
 				$order->get_order_number()
 			),

@@ -75,7 +75,9 @@ final class Review_Routes {
 	 * Obsługuje formularze i wyświetla właściwy widok.
 	 */
 	public function dispatch() {
-		$view = isset( $_GET['rf_view'] ) ? sanitize_key( wp_unslash( $_GET['rf_view'] ) ) : '';
+		$request_method = strtoupper( $_SERVER['REQUEST_METHOD'] ?? 'GET' );
+		$view_source    = 'POST' === $request_method ? $_POST : $_GET;
+		$view           = isset( $view_source['rf_view'] ) ? sanitize_key( wp_unslash( $view_source['rf_view'] ) ) : '';
 
 		if ( ! in_array( $view, array( 'order', 'product', 'result' ), true ) ) {
 			return;
@@ -100,7 +102,7 @@ final class Review_Routes {
 			$this->render_result( __( 'Link jest nieprawidłowy lub wygasł.', 'rewiev-flow-woocommerce' ), false );
 		}
 
-		if ( 'POST' === strtoupper( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) {
+		if ( 'POST' === $request_method ) {
 			$result = ( new Review_Submission( new Review_Storage(), $this ) )->process(
 				'POST',
 				wp_unslash( $_POST )
@@ -109,7 +111,15 @@ final class Review_Routes {
 		}
 
 		if ( 'order' === $view ) {
-			$rating = isset( $_GET['rating'] ) ? absint( wp_unslash( $_GET['rating'] ) ) : 0;
+			$rating_input = isset( $_GET['rating'] ) && is_scalar( $_GET['rating'] )
+				? (string) wp_unslash( $_GET['rating'] )
+				: '';
+
+			if ( ! preg_match( '/^[1-5]$/', $rating_input ) ) {
+				$this->render_result( __( 'Wybierz ocenę od 1 do 5.', 'rewiev-flow-woocommerce' ), false );
+			}
+
+			$rating = (int) $rating_input;
 			$this->render_template(
 				'rate-order.php',
 				array(

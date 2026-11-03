@@ -19,6 +19,13 @@ final class Review_Storage {
 	public function save_order_rating( $order, $rating ) {
 		$order->update_meta_data( self::ORDER_RATING_META, $rating );
 		$order->save();
+		$order->add_order_note(
+			sprintf(
+				/* translators: %d: rating from 1 to 5 */
+				__( 'Ocena zamówienia: %d/5.', 'rewiev-flow-woocommerce' ),
+				$rating
+			)
+		);
 	}
 
 	/**
