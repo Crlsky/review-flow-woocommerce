@@ -61,7 +61,9 @@ final class Review_Submission {
 		$rating = (int) $rating_input;
 
 		if ( 'order' === $view ) {
-			$this->storage->save_order_rating( $order, $rating );
+			if ( ! $this->storage->save_order_rating( $order, $rating ) ) {
+				return $this->failure( __( 'Ocena tego zamówienia została już wysłana.', 'rewiev-flow-woocommerce' ) );
+			}
 		} else {
 			$review = isset( $data['review'] ) ? sanitize_textarea_field( $data['review'] ) : '';
 			$item   = $order->get_item( $item_id );
@@ -72,12 +74,12 @@ final class Review_Submission {
 
 			$comment_id = wp_insert_comment(
 				array(
-					'comment_post_ID'      => $item->get_product_id(),
-					'comment_author'       => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+					'comment_post_ID'   => $item->get_product_id(),
+					'comment_author'    => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
 					'comment_author_email' => $order->get_billing_email(),
-					'comment_content'      => $review,
-					'comment_type'         => 'review',
-					'comment_approved'    => 0,
+					'comment_content'   => $review,
+					'comment_type'      => 'review',
+					'comment_approved'  => 0,
 				)
 			);
 
@@ -86,7 +88,12 @@ final class Review_Submission {
 			}
 
 			add_comment_meta( $comment_id, 'rating', $rating, true );
-			$this->storage->save_product_review( $item, $rating, $review );
+
+			if ( ! $this->storage->save_product_review( $item, $rating, $review ) ) {
+				wp_delete_comment( $comment_id, true );
+
+				return $this->failure( __( 'Opinia dla tego produktu została już wysłana.', 'rewiev-flow-woocommerce' ) );
+			}
 		}
 
 		return array(

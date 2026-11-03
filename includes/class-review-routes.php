@@ -110,6 +110,12 @@ final class Review_Routes {
 			$this->render_result( $result['message'], $result['success'] );
 		}
 
+		$storage = new Review_Storage();
+
+		if ( 'order' === $view && $storage->has_order_rating( $order ) ) {
+			$this->render_result( __( 'Ocena tego zamówienia została już wysłana.', 'rewiev-flow-woocommerce' ), false );
+		}
+
 		if ( 'order' === $view ) {
 			$rating_input = isset( $_GET['rating'] ) && is_scalar( $_GET['rating'] )
 				? (string) wp_unslash( $_GET['rating'] )
@@ -131,6 +137,10 @@ final class Review_Routes {
 		}
 
 		$item = $order->get_item( $item_id );
+
+		if ( $item && $storage->has_product_review( $item ) ) {
+			$this->render_result( __( 'Opinia dla tego produktu została już wysłana.', 'rewiev-flow-woocommerce' ), false );
+		}
 
 		$this->render_template(
 			'rate-product.php',
