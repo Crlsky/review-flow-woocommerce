@@ -10,13 +10,14 @@ final class Review_Flow {
 	 */
 	public static function init() {
 		add_action( 'woocommerce_checkout_order_processed', array( __CLASS__, 'process_order' ), 10, 3 );
+		add_action( 'review_flow_send_review_request', array( 'Review_Email', 'send_scheduled_order' ), 10, 1 );
 
 		$routes = new Review_Routes();
 		$routes->register();
 	}
 
 	/**
-	 * Wysyła prośbę o opinię od razu po złożeniu zamówienia.
+	 * Planuje wysłanie prośby o opinię 14 dni po złożeniu zamówienia.
 	 *
 	 * @param int      $order_id    ID zamówienia.
 	 * @param array    $posted_data Dane checkoutu.
@@ -29,6 +30,6 @@ final class Review_Flow {
 			return;
 		}
 
-		Review_Email::send_order( $order );
+		Review_Email::schedule_order( $order );
 	}
 }
