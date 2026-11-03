@@ -70,7 +70,6 @@ final class Review_Email {
 		$sent = wc_mail(
 			$order->get_billing_email(),
 			sprintf(
-				/* translators: %s: order number */
 				__( 'Jak oceniasz zamówienie nr %s?', 'rewiev-flow-woocommerce' ),
 				$order->get_order_number()
 			),
