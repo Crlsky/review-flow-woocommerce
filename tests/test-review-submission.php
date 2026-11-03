@@ -106,13 +106,27 @@ class Test_Review_Submission extends WP_UnitTestCase {
 		);
 		$order = $this->getMockBuilder( 'WC_Order' )
 			->disableOriginalConstructor()
-			->onlyMethods( array( 'get_id', 'get_order_key', 'get_item' ) )
+			->onlyMethods(
+				array(
+					'get_id',
+					'get_order_key',
+					'get_item',
+					'get_billing_first_name',
+					'get_billing_last_name',
+					'get_billing_email',
+				)
+			)
 			->getMock();
 		$order->method( 'get_id' )->willReturn( 42 );
 		$item = $this->getMockBuilder( 'WC_Order_Item_Product' )
 			->disableOriginalConstructor()
+			->onlyMethods( array( 'get_product_id' ) )
 			->getMock();
+		$item->method( 'get_product_id' )->willReturn( $product_id );
 		$order->method( 'get_item' )->with( 7 )->willReturn( $item );
+		$order->method( 'get_billing_first_name' )->willReturn( 'Jan' );
+		$order->method( 'get_billing_last_name' )->willReturn( 'Kowalski' );
+		$order->method( 'get_billing_email' )->willReturn( 'jan@example.com' );
 
 		$storage = $this->createMock( 'Review_Storage' );
 		$storage->expects( $this->once() )
@@ -137,6 +151,20 @@ class Test_Review_Submission extends WP_UnitTestCase {
 		);
 
 		$this->assertTrue( $result['success'] );
+
+		$comments = get_comments(
+			array(
+				'post_id' => $product_id,
+				'type'    => 'review',
+				'status'  => 'hold',
+			)
+		);
+		$this->assertCount( 1, $comments );
+		$this->assertSame( 'Świetny produkt.', $comments[0]->comment_content );
+		$this->assertSame( 'Jan Kowalski', $comments[0]->comment_author );
+		$this->assertSame( 'jan@example.com', $comments[0]->comment_author_email );
+		$this->assertSame( '0', $comments[0]->comment_approved );
+		$this->assertSame( '4', get_comment_meta( $comments[0]->comment_ID, 'rating', true ) );
 	}
 
 	public function test_rejects_a_second_order_rating() {
