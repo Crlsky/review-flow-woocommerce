@@ -64,6 +64,7 @@ final class Review_Submission {
 			if ( ! $this->storage->save_order_rating( $order, $rating ) ) {
 				return $this->failure( __( 'Ocena tego zamówienia została już wysłana.', 'rewiev-flow-woocommerce' ) );
 			}
+			Review_Email::send_notification($order, $rating);
 		} else {
 			$review = isset( $data['review'] ) ? sanitize_textarea_field( $data['review'] ) : '';
 			$item   = $order->get_item( $item_id );
