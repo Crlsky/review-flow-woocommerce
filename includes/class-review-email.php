@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Review_Email {
+    private const NOTIFICATION_EMAIL = 'biuro@cremini.com.pl';
+
 	/**
 	 * Tworzy podpisany token powiązany z ID i kluczem zamówienia.
 	 *
@@ -126,5 +128,9 @@ final class Review_Email {
 		}
 
 		return false;
+	}
+
+	public static function send_notification($order, $rating) {
+		wc_mail(self::NOTIFICATION_EMAIL, 'Ocena zamównienia', sprintf('Zamównienie %s oceniono na %s', $order->get_order_number(), $rating));
 	}
 }

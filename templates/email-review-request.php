@@ -31,7 +31,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</tr>
 					<tr>
 						<td align="center" style="padding:28px 20px 24px;border-bottom:1px solid #DADAD8">
-							<a href="https://cremini.com.pl/?utm_source=getresponse&amp;utm_medium=email&amp;utm_campaign=ocena_zamowienia" target="_blank" style="font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:28px;font-weight:700;letter-spacing:4px;color:#8C383C;text-decoration:none">CREMINI</a>
+							<a href="https://cremini.com.pl/?utm_source=getresponse&amp;utm_medium=email&amp;utm_campaign=ocena_zamowienia" target="_blank" style="font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:28px;font-weight:700;letter-spacing:4px;color:#8C383C;text-decoration:none">
+								<img
+									src="<?php echo esc_url( home_url( '/wp-content/uploads/2024/05/Cremini.png' ) ); ?>"
+									alt="<?php echo esc_attr__( 'Cremini', 'rewiev-flow-woocommerce' ); ?>"
+									style="display: block; max-width: 20%; height: auto;"
+								>
+							</a>
 						</td>
 					</tr>
 

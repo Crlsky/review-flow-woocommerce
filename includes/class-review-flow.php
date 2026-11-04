@@ -9,7 +9,7 @@ final class Review_Flow {
 	 * Uruchamia moduł i rejestruje jego hooki.
 	 */
 	public static function init() {
-		add_action( 'woocommerce_checkout_order_processed', array( __CLASS__, 'process_order' ), 10, 3 );
+		add_action( 'woocommerce_order_status_completed', array( __CLASS__, 'process_order' ), 10, 3 );
 		add_action( 'review_flow_send_review_request', array( 'Review_Email', 'send_scheduled_order' ), 10, 1 );
 
 		add_action(
